@@ -100,6 +100,9 @@
             A.diet.join("-"), "c" + t.cal, "p" + t.pro, src || "x"].join("_").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 200);
   }
 
+  const peek = document.getElementById("peek");
+  if (peek) peek.addEventListener("toggle", () => { if (peek.open && !peek.dataset.hit) { peek.dataset.hit = "1"; hit("peek"); } });
+
   const buy = document.getElementById("buy");
   buy.addEventListener("click", () => {
     hit("checkout"); if (src) hit("checkout-" + src);

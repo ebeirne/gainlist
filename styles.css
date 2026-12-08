@@ -54,3 +54,11 @@ input::placeholder{color:#444}
 .doc p,.doc li{color:#d6d6d2;line-height:1.55;margin-bottom:12px;font-size:16px}
 .doc ul{padding-left:18px}
 .doc a{color:var(--accent)}
+
+.peek{margin-top:18px;border:1px solid var(--rule);padding:0 18px}
+.peek summary{cursor:pointer;padding:16px 0;font-weight:700;font-size:16px;color:var(--accent);list-style:none}
+.peek summary::-webkit-details-marker{display:none}
+.peek summary::after{content:" +";color:var(--dim)}
+.peek[open] summary::after{content:" -"}
+.peek img{display:block;width:100%;height:auto;margin:12px 0;border:1px solid var(--rule)}
+.peek .fine{margin:0 0 12px}
