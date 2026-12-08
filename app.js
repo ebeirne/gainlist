@@ -1,0 +1,121 @@
+(function () {
+  const C = window.GAINLIST;
+  const A = {}; // answers
+  const steps = [...document.querySelectorAll(".step")];
+  let i = 0;
+
+  // Free, anonymous event counters (no cookies, no personal data sent).
+  const LOCAL = /^(localhost|127.0.0.1)$/.test(location.hostname);
+  function hit(key) {
+    if (LOCAL) return;
+    try { fetch(`https://abacus.jasoncameron.dev/hit/${C.counterNamespace}/${key}`, { mode: "cors", keepalive: true }); } catch (e) {}
+  }
+  // Which post sent them: ?p=<post id> on the bio link (optional).
+  const src = (new URLSearchParams(location.search).get("p") || "").replace(/[^a-z0-9]/gi, "").slice(0, 12);
+  hit("view"); if (src) hit("view-" + src);
+
+  function show(n) {
+    steps[i].classList.remove("active");
+    i = n; steps[i].classList.add("active");
+    window.scrollTo(0, 0);
+    if (steps[i].dataset.step === "sex") hit("start");
+  }
+  const next = () => show(i + 1);
+
+  // Single-choice steps advance on tap.
+  document.querySelectorAll(".choices:not(.multi)").forEach(box => {
+    box.addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      box.querySelectorAll("button").forEach(x => x.classList.remove("on"));
+      b.classList.add("on"); A[box.dataset.field] = b.dataset.v;
+      setTimeout(next, 160);
+    });
+  });
+  // Multi-choice (diet). "Eat everything" clears the rest.
+  document.querySelectorAll(".choices.multi").forEach(box => {
+    box.addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.classList.contains("only")) box.querySelectorAll("button").forEach(x => x.classList.remove("on"));
+      else box.querySelector(".only").classList.remove("on");
+      b.classList.toggle("on");
+    });
+  });
+
+  document.querySelectorAll("[data-go]").forEach(btn => btn.addEventListener("click", () => {
+    const g = btn.dataset.go;
+    if (g === "next") return next();
+    if (g === "body") {
+      const age = +ageEl.value, ft = +ftEl.value, inch = +inEl.value || 0, lb = +lbEl.value;
+      const err = document.getElementById("bodyErr");
+      if (!age || age < 18) return (err.textContent = "This plan is for adults 18 and over.");
+      if (age > 80 || !ft || ft < 4 || ft > 7 || inch > 11 || !lb || lb < 80 || lb > 400) return (err.textContent = "Check your age, height and weight.");
+      err.textContent = ""; Object.assign(A, { age, hin: ft * 12 + inch, lb }); return next();
+    }
+    if (g === "diet") {
+      const on = [...steps[i].querySelectorAll("button.on")].map(b => b.dataset.v);
+      A.diet = on.length ? on : ["none"]; return next();
+    }
+    if (g === "email") {
+      const v = emailEl.value.trim(), err = document.getElementById("emailErr");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return (err.textContent = "Enter a real email so the plan reaches you.");
+      err.textContent = ""; A.email = v; result(); return next();
+    }
+  }));
+  const ageEl = document.getElementById("age"), ftEl = document.getElementById("ft"), inEl = document.getElementById("in"),
+        lbEl = document.getElementById("lb"), emailEl = document.getElementById("email");
+
+  // Targets: Mifflin-St Jeor BMR, activity by training days, lean-bulk surplus, protein about 0.8 g per lb.
+  function targets() {
+    const kg = A.lb * 0.4536, cm = A.hin * 2.54;
+    const bmr = 10 * kg + 6.25 * cm - 5 * A.age + (A.sex === "f" ? -161 : 5);
+    const d = +A.days || 0;
+    const act = d >= 6 ? 1.7 : d >= 4 ? 1.6 : d >= 2 ? 1.45 : 1.3;
+    const surplus = A.sex === "f" ? 250 : 350;
+    const cal = Math.round((bmr * act + surplus) / 50) * 50;
+    const pro = Math.round(A.lb * 0.8 / 5) * 5;
+    // Lean pace: about 0.25 to 0.5 percent of body weight a week (common lean-bulk guidance), as lb a month.
+    const r = x => Math.max(0.5, Math.round(x * 2) / 2);
+    const gainLo = r(A.lb * 0.0025 * 4.3), gainHi = r(A.lb * 0.005 * 4.3);
+    return { cal, pro, gain: `${gainLo}-${gainHi}` };
+  }
+
+  function result() {
+    const t = targets();
+    document.getElementById("rCal").textContent = t.cal.toLocaleString();
+    document.getElementById("rPro").textContent = t.pro;
+    document.getElementById("rGain").textContent = t.gain;
+    const budget = A.budget === "100" ? "$100+" : "$" + A.budget;
+    document.getElementById("oBudget").textContent = budget;
+    document.getElementById("rLine").textContent =
+      `That's about ${(t.pro * 7).toLocaleString()} grams of protein a week. If you feel like you eat a lot and the scale still won't move, you're under this number. Hitting it every day, cheaply, is the whole game.`;
+    document.getElementById("oPrice").textContent = C.price;
+    document.getElementById("oHours").textContent = C.deliveryHours;
+    hit("result"); if (src) hit("result-" + src);
+  }
+
+  // Answers ride along to Stripe in client_reference_id (letters, digits, _ and - only, 200 max).
+  function ref() {
+    const t = targets();
+    return [A.sex, A.age, A.hin, A.lb, A.train, A.days, A.pullups, A.budget, A.store, A.kitchen,
+            A.diet.join("-"), "c" + t.cal, "p" + t.pro, src || "x"].join("_").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 200);
+  }
+
+  const buy = document.getElementById("buy");
+  buy.addEventListener("click", () => {
+    hit("checkout"); if (src) hit("checkout-" + src);
+    if (!C.stripeLink) { buy.textContent = "Opening soon"; buy.disabled = true; return; }
+    const u = new URL(C.stripeLink);
+    u.searchParams.set("client_reference_id", ref());
+    u.searchParams.set("prefilled_email", A.email);
+    location.href = u.toString();
+  });
+
+  document.getElementById("fBiz").textContent = C.businessName;
+
+  // Local-only demo for making slideshow screenshots: localhost/?demo jumps to a sample result.
+  if (LOCAL && new URLSearchParams(location.search).has("demo")) {
+    Object.assign(A, { sex: "m", age: 20, hin: 70, lb: 140, train: "cal", days: "4", pullups: "8",
+                       budget: "50", store: "walmart", kitchen: "full", diet: ["none"], email: "demo@example.com" });
+    result(); show(steps.length - 1);
+  }
+})();

@@ -1,0 +1,18 @@
+// Gainlist settings. Everything that can change lives here.
+window.GAINLIST = {
+  brandName: "Gainlist", // working name. App Store search Dec 8 2026 found no app by this name. Not a trademark clearance.
+  businessName: "Ethan Beirne", // sole proprietor DBA, like the other ventures
+  supportEmail: "ethan.g.beirne@gmail.com",
+
+  price: 19,
+  // Stripe Payment Link for the $19 founding spot. Empty = button shows "opening soon".
+  // When created: set its after-payment redirect to <site>/thanks.html.
+  // The page adds ?client_reference_id=<quiz answers> and ?prefilled_email=<email> so every order carries the intake.
+  stripeLink: "",
+
+  deliveryHours: 24,
+  foundingSpots: 100, // honest cap: founding price ends after 100 orders or when the app launches
+
+  // Free event counters (no account, no cookies): abacus.jasoncameron.dev/<op>/<namespace>/<key>
+  counterNamespace: "gainlist-test1"
+};

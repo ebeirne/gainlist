@@ -1,0 +1,9 @@
+# Only the six site files are public. Everything else in this folder stays local.
+/*
+!/.gitignore
+!/index.html
+!/app.js
+!/config.js
+!/styles.css
+!/policies.html
+!/thanks.html

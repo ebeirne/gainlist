@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Refunds, privacy and terms: Gainlist</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800;900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="config.js"></script>
+</head>
+<body>
+<header class="top"><a class="logo" href="index.html" style="color:inherit;text-decoration:none">GAINLIST</a><span class="tag">bulk on your budget</span></header>
+<main class="doc">
+  <h1 style="font-size:44px">The fine print, in plain words.</h1>
+
+  <h2>What you're buying</h2>
+  <p>A one-time $<span class="price"></span> founding order: a 4-week eating plan and shopping list made from your answers, emailed within <span class="hours"></span> hours, plus a free year of the Gainlist app if and when it launches. Grocery prices in the plan are estimates; your store's prices will vary.</p>
+
+  <h2>Refunds</h2>
+  <p>If you don't like your plan, reply to the email it came in (or write to <a class="mail"></a>) within 30 days and you get a full refund. No questions. If the app never launches, the plan was still yours and you can still ask for a refund within 30 days of buying.</p>
+
+  <h2>Not medical advice</h2>
+  <p>Gainlist gives general fitness and nutrition information for healthy adults 18 and over. It is not medical advice and doesn't replace a doctor or registered dietitian. If you have a medical condition, take medication, are pregnant, or have a history of disordered eating, talk to a doctor before changing how you eat. Supplement suggestions are limited to common, well-studied products; check with a doctor if you're unsure.</p>
+
+  <h2>Privacy</h2>
+  <ul>
+    <li>We use your quiz answers and email only to make and send your plan, and to tell you when the app launches.</li>
+    <li>Payment is handled by Stripe. We never see your card number. Your quiz answers and email travel with your order through Stripe so we know which plan to make.</li>
+    <li>Your plan is drafted with an AI model and checked by a person before it is sent.</li>
+    <li>We don't sell or share your information. No ad trackers on this site. We count page visits and button taps anonymously (no cookies, nothing that identifies you).</li>
+    <li>Want your info deleted? Email <a class="mail"></a>.</li>
+  </ul>
+
+  <h2>Who we are</h2>
+  <p>Gainlist is run by <span class="biz"></span>, United States. Contact: <a class="mail"></a>.</p>
+</main>
+<footer class="foot"><p>Last updated December 2026.</p></footer>
+<script>
+  const C = window.GAINLIST;
+  document.querySelectorAll(".price").forEach(e => e.textContent = C.price);
+  document.querySelectorAll(".hours").forEach(e => e.textContent = C.deliveryHours);
+  document.querySelectorAll(".biz").forEach(e => e.textContent = C.businessName);
+  document.querySelectorAll(".mail").forEach(e => { e.textContent = C.supportEmail; e.href = "mailto:" + C.supportEmail; });
+</script>
+</body>
+</html>
