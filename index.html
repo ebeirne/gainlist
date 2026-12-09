@@ -10,28 +10,43 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800;900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 400'%3E%3Crect width='420' height='400' fill='%230b0b0b'/%3E%3Cg fill='%23c8a2ff'%3E%3Cpolygon points='150,380 190,380 260,20 232,20'/%3E%3Cpath d='M196 300C130 300 84 270 60 230C110 250 160 250 206 244Z'/%3E%3Cpath d='M214 220C290 226 340 200 366 150C320 176 270 180 224 172Z'/%3E%3Cpath d='M236 120C160 116 104 84 84 30C130 62 190 72 246 66Z'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#0b0b0b">
 <link rel="stylesheet" href="styles.css">
 <script src="config.js"></script>
 </head>
 <body>
 <header class="top">
-  <span class="logo">GAINLIST</span>
+  <a class="logo" href="./"><svg class="sig" viewBox="40 0 340 400" aria-hidden="true"><polygon points="150,380 190,380 260,20 232,20"/><path d="M196 300C130 300 84 270 60 230C110 250 160 250 206 244Z"/><path d="M214 220C290 226 340 200 366 150C320 176 270 180 224 172Z"/><path d="M236 120C160 116 104 84 84 30C130 62 190 72 246 66Z"/></svg>GAINLIST</a>
   <span class="tag">bulk on your budget</span>
 </header>
 
+<div class="prog" id="prog" hidden><button id="back" aria-label="Back">&larr;</button><div class="bar"><div id="fill"></div></div></div>
 <main id="app">
 
   <!-- Intro -->
   <section class="step active" data-step="intro">
     <h1>Get bigger<br>on <span class="accent">$50</span> a week.</h1>
-    <p class="lede">Answer 10 quick questions. See your calories and protein for a bulk, free. Then get the full plan and shopping list for your budget and your store.</p>
-    <button class="cta" data-go="next">Start</button>
-    <p class="fine">Takes about a minute. For adults 18 and over.</p>
+    <p class="lede">Your calories, your protein, and a shopping list that hits both at your store.</p>
+    <div class="card list" aria-label="Sample shopping list">
+      <div class="lhead"><span>Sample: 140 lb, Walmart, week 1</span></div>
+      <div class="li"><i></i><span>Great Value Boneless Skinless Chicken Thighs</span><b>$9.87</b></div>
+      <div class="li"><i></i><span>Great Value Old Fashioned Oats, 42 oz</span><b>$4.38</b></div>
+      <div class="li"><i></i><span>Great Value Creamy Peanut Butter, 40 oz</span><b>$4.18</b></div>
+      <div class="li"><i></i><span>Great Value Vegetable Oil, 48 fl oz</span><b>$4.00</b></div>
+      <div class="ltotal"><span>+ 12 more items</span><b>$48.41</b></div>
+    </div>
+    <div class="tiles">
+      <div class="card"><b>3,000</b><span>calories a day</span></div>
+      <div class="card"><b>110 g</b><span>protein a day</span></div>
+    </div>
+    <button class="cta" data-go="next">Get my numbers</button>
+    <p class="fine center">Ten questions, about a minute. Free. For adults 18 and over.</p>
+    <p class="fine center">Prices read from walmart.com in December 2026. Your store can differ.</p>
   </section>
 
   <!-- 1 -->
   <section class="step" data-step="sex">
-    <p class="count">1 / 10</p>
     <h2>You are</h2>
     <div class="choices" data-field="sex">
       <button data-v="m">Male</button>
@@ -41,7 +56,6 @@
 
   <!-- 2 -->
   <section class="step" data-step="body">
-    <p class="count">2 / 10</p>
     <h2>Your body</h2>
     <label>Age <input type="number" inputmode="numeric" id="age" min="18" max="80" placeholder="20"></label>
     <div class="row">
@@ -55,7 +69,6 @@
 
   <!-- 3 -->
   <section class="step" data-step="train">
-    <p class="count">3 / 10</p>
     <h2>How do you train?</h2>
     <div class="choices" data-field="train">
       <button data-v="cal">Mostly calisthenics</button>
@@ -67,7 +80,6 @@
 
   <!-- 4 -->
   <section class="step" data-step="days">
-    <p class="count">4 / 10</p>
     <h2>Days a week you train</h2>
     <div class="choices grid4" data-field="days">
       <button data-v="0">0</button><button data-v="2">1 to 2</button>
@@ -78,7 +90,6 @@
 
   <!-- 5 -->
   <section class="step" data-step="pullups">
-    <p class="count">5 / 10</p>
     <h2>Max strict pull-ups right now</h2>
     <div class="choices grid4" data-field="pullups">
       <button data-v="0">0</button><button data-v="3">1 to 5</button>
@@ -89,7 +100,6 @@
 
   <!-- 6 -->
   <section class="step" data-step="budget">
-    <p class="count">6 / 10</p>
     <h2>Weekly food budget</h2>
     <div class="choices grid4" data-field="budget">
       <button data-v="30">$30</button><button data-v="40">$40</button>
@@ -100,7 +110,6 @@
 
   <!-- 7 -->
   <section class="step" data-step="store">
-    <p class="count">7 / 10</p>
     <h2>Where do you shop?</h2>
     <div class="choices grid2" data-field="store">
       <button data-v="walmart">Walmart</button><button data-v="aldi">Aldi</button>
@@ -113,7 +122,6 @@
 
   <!-- 8 -->
   <section class="step" data-step="kitchen">
-    <p class="count">8 / 10</p>
     <h2>What can you cook with?</h2>
     <div class="choices" data-field="kitchen">
       <button data-v="full">Full kitchen</button>
@@ -124,7 +132,6 @@
 
   <!-- 9 -->
   <section class="step" data-step="diet">
-    <p class="count">9 / 10</p>
     <h2>Anything you don't eat?</h2>
     <p class="hint">Pick all that apply.</p>
     <div class="choices grid2 multi" data-field="diet">
@@ -142,7 +149,6 @@
 
   <!-- 10 -->
   <section class="step" data-step="email">
-    <p class="count">10 / 10</p>
     <h2>Where should the plan go?</h2>
     <label>Email <input type="email" id="email" autocomplete="email" placeholder="you@email.com"></label>
     <p class="err" id="emailErr"></p>
@@ -153,7 +159,7 @@
   <!-- Result + offer -->
   <section class="step" data-step="result">
     <p class="count">Your bulk, free</p>
-    <div class="nums">
+    <div class="nums card">
       <div><span class="big" id="rCal">0</span><span class="unit">calories a day</span></div>
       <div><span class="big" id="rPro">0</span><span class="unit">grams of protein a day</span></div>
       <div><span class="big" id="rGain">0</span><span class="unit">lb a month, the lean pace</span></div>
@@ -187,7 +193,7 @@
 
 <footer class="foot">
   <p>General fitness and nutrition information for healthy adults, not medical advice. If you have a medical condition, take medication, or have a history of disordered eating, talk to a doctor first.</p>
-  <p><a href="policies.html">Refunds, privacy and terms</a> · <span id="fBiz"></span></p>
+  <p><a href="policies.html">Refunds, privacy and terms</a> · <a href="creators.html">Creators</a> · <span id="fBiz"></span> · <a id="fMail"></a></p>
 </footer>
 
 <script src="app.js"></script>

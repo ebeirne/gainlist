@@ -18,8 +18,14 @@
     steps[i].classList.remove("active");
     i = n; steps[i].classList.add("active");
     window.scrollTo(0, 0);
-    if (steps[i].dataset.step === "sex") hit("start");
+    const quiz = i > 0 && i < steps.length - 1;
+    prog.hidden = !quiz;
+    fill.style.width = (i / (steps.length - 1)) * 100 + "%";
+    if (steps[i].dataset.step === "sex" && !started) { started = true; hit("start"); }
   }
+  const prog = document.getElementById("prog"), fill = document.getElementById("fill");
+  let started = false;
+  document.getElementById("back").addEventListener("click", () => show(Math.max(0, i - 1)));
   const next = () => show(i + 1);
 
   // Single-choice steps advance on tap.
@@ -114,6 +120,7 @@
   });
 
   document.getElementById("fBiz").textContent = C.businessName;
+  const fm = document.getElementById("fMail"); fm.textContent = C.supportEmail; fm.href = "mailto:" + C.supportEmail;
 
   // Local-only demo for making slideshow screenshots: localhost/?demo jumps to a sample result.
   if (LOCAL && new URLSearchParams(location.search).has("demo")) {

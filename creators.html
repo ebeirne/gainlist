@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gainlist for creators</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800;900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 400'%3E%3Crect width='420' height='400' fill='%230b0b0b'/%3E%3Cg fill='%23c8a2ff'%3E%3Cpolygon points='150,380 190,380 260,20 232,20'/%3E%3Cpath d='M196 300C130 300 84 270 60 230C110 250 160 250 206 244Z'/%3E%3Cpath d='M214 220C290 226 340 200 366 150C320 176 270 180 224 172Z'/%3E%3Cpath d='M236 120C160 116 104 84 84 30C130 62 190 72 246 66Z'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="stylesheet" href="styles.css">
+<script src="config.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="./"><svg class="sig" viewBox="40 0 340 400" aria-hidden="true"><polygon points="150,380 190,380 260,20 232,20"/><path d="M196 300C130 300 84 270 60 230C110 250 160 250 206 244Z"/><path d="M214 220C290 226 340 200 366 150C320 176 270 180 224 172Z"/><path d="M236 120C160 116 104 84 84 30C130 62 190 72 246 66Z"/></svg>GAINLIST</a>
+  <span class="tag">bulk on your budget</span>
+</header>
+<main class="doc">
+  <h1 style="font-size:44px">For creators.</h1>
+  <p class="lede">Gainlist is for skinny guys who want to gain weight without a big food budget. You answer ten questions and get your calories, your protein, and a shopping list priced at your own store.</p>
+
+  <h2>What it is today</h2>
+  <p>A free quiz and a $<span class="amt"></span> founding plan: four weeks of meals and a priced shopping list, made with AI, checked by a person, and emailed within <span class="hours"></span> hours. Full refund on request. The iPhone app is being built; founding buyers get it free for a year when it launches.</p>
+  <p><a href="./">Take the quiz</a> · <a href="sample-1.jpg">Sample plan, page 1</a> · <a href="sample-2.jpg">Sample shopping list</a></p>
+
+  <h2>The video we would love</h2>
+  <p>Receipt versus list. Take the quiz, shop the list at your store, and show the till receipt next to the list total. If the numbers are off, say so. We want the honest version.</p>
+
+  <h2>Our rules, which protect you too</h2>
+  <ul>
+    <li>Paid or gifted posts are marked #ad and use the platform's paid partnership label.</li>
+    <li>No before and after pictures. No promised results. Nobody can promise you a body.</li>
+    <li>No made-up reviews or numbers. Say what you really think.</li>
+    <li>For adults 18 and over. It is general food planning, not medical advice.</li>
+  </ul>
+
+  <h2>Who is behind it</h2>
+  <p>Gainlist is run by <span class="biz"></span>, United States. Write to <a class="mail"></a> and a person answers.</p>
+  <p><a href="policies.html">Refunds, privacy and terms</a></p>
+</main>
+<footer class="foot"><p>Gainlist · <span class="biz"></span> · <a class="mail"></a></p></footer>
+<script>
+  const C = window.GAINLIST;
+  document.querySelectorAll(".amt").forEach(e => e.textContent = C.price);
+  document.querySelectorAll(".hours").forEach(e => e.textContent = C.deliveryHours);
+  document.querySelectorAll(".biz").forEach(e => e.textContent = C.businessName);
+  document.querySelectorAll(".mail").forEach(e => { e.textContent = C.supportEmail; e.href = "mailto:" + C.supportEmail; });
+</script>
+</body>
+</html>
