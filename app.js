@@ -11,7 +11,8 @@
     try { fetch(`https://abacus.jasoncameron.dev/hit/${C.counterNamespace}/${key}`, { mode: "cors", keepalive: true }); } catch (e) {}
   }
   // Which post sent them: ?p=<post id> on the bio link (optional).
-  const src = (new URLSearchParams(location.search).get("p") || "").replace(/[^a-z0-9]/gi, "").slice(0, 12);
+  const clean = v => (v || "").replace(/[^a-z0-9]/gi, "").slice(0, 12);
+  let src = clean(new URLSearchParams(location.search).get("p"));
   hit("view"); if (src) hit("view-" + src);
 
   function show(n) {
@@ -110,7 +111,11 @@
   if (peek) peek.addEventListener("toggle", () => { if (peek.open && !peek.dataset.hit) { peek.dataset.hit = "1"; hit("peek"); } });
 
   const buy = document.getElementById("buy");
+  // Creator code: filled from ?p=, or typed by someone who came without the link.
+  const code = document.getElementById("code");
+  if (src) code.value = src;
   buy.addEventListener("click", () => {
+    src = clean(code.value) || src;
     hit("checkout"); if (src) hit("checkout-" + src);
     if (!C.stripeLink) { buy.textContent = "Opening soon"; buy.disabled = true; return; }
     const u = new URL(C.stripeLink);
