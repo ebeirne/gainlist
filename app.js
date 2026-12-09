@@ -105,7 +105,7 @@
     const budget = A.budget === "100" ? "$100+" : "$" + A.budget;
     document.getElementById("oBudget").textContent = budget;
     document.getElementById("rLine").textContent =
-      "Eat this much every day. That is the whole plan.";
+      "Those are your numbers. The hard part is hitting them every day.";
     document.getElementById("oPrice").textContent = C.price;
     document.getElementById("oHours").textContent = C.deliveryHours;
     hit("result"); if (src) hit("result-" + src);
