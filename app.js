@@ -93,7 +93,7 @@
     const budget = A.budget === "100" ? "$100+" : "$" + A.budget;
     document.getElementById("oBudget").textContent = budget;
     document.getElementById("rLine").textContent =
-      `That's about ${(t.pro * 7).toLocaleString()} grams of protein a week. If you feel like you eat a lot and the scale still won't move, you're under this number. Hitting it every day, cheaply, is the whole game.`;
+      "Eat this much every day. That is the whole plan.";
     document.getElementById("oPrice").textContent = C.price;
     document.getElementById("oHours").textContent = C.deliveryHours;
     hit("result"); if (src) hit("result-" + src);

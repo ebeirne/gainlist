@@ -27,13 +27,13 @@
   <!-- Intro -->
   <section class="step active" data-step="intro">
     <h1>Get bigger<br>on <span class="accent">$50</span> a week.</h1>
-    <p class="lede">Your calories, your protein, and a shopping list that hits both at your store.</p>
+    <p class="lede">We tell you what to eat and what to buy.</p>
     <div class="card list" aria-label="Sample shopping list">
       <div class="lhead"><span>Sample: 140 lb, Walmart, week 1</span></div>
-      <div class="li"><i></i><span>Great Value Boneless Skinless Chicken Thighs</span><b>$9.87</b></div>
-      <div class="li"><i></i><span>Great Value Old Fashioned Oats, 42 oz</span><b>$4.38</b></div>
-      <div class="li"><i></i><span>Great Value Creamy Peanut Butter, 40 oz</span><b>$4.18</b></div>
-      <div class="li"><i></i><span>Great Value Vegetable Oil, 48 fl oz</span><b>$4.00</b></div>
+      <div class="li"><i></i><em>🍗</em><span>Chicken thighs</span><b>$9.87</b></div>
+      <div class="li"><i></i><em>🥣</em><span>Oats</span><b>$4.38</b></div>
+      <div class="li"><i></i><em>🥜</em><span>Peanut butter</span><b>$4.18</b></div>
+      <div class="li"><i></i><em>🍶</em><span>Cooking oil</span><b>$4.00</b></div>
       <div class="ltotal"><span>+ 12 more items</span><b>$48.41</b></div>
     </div>
     <div class="tiles">
@@ -41,8 +41,8 @@
       <div class="card"><b>110 g</b><span>protein a day</span></div>
     </div>
     <button class="cta" data-go="next">Get my numbers</button>
-    <p class="fine center">Ten questions, about a minute. Free. For adults 18 and over.</p>
-    <p class="fine center">Prices read from walmart.com in December 2026. Your store can differ.</p>
+    <p class="fine center">1 minute. Free. Adults 18+.</p>
+    <p class="fine center">Walmart prices, December 2026. Your store can differ.</p>
   </section>
 
   <!-- 1 -->
@@ -71,16 +71,16 @@
   <section class="step" data-step="train">
     <h2>How do you train?</h2>
     <div class="choices" data-field="train">
-      <button data-v="cal">Mostly calisthenics</button>
-      <button data-v="gym">Mostly gym weights</button>
-      <button data-v="mix">A mix</button>
-      <button data-v="none">Not training yet</button>
+      <button data-v="cal">Bodyweight</button>
+      <button data-v="gym">Gym weights</button>
+      <button data-v="mix">Both</button>
+      <button data-v="none">Not yet</button>
     </div>
   </section>
 
   <!-- 4 -->
   <section class="step" data-step="days">
-    <h2>Days a week you train</h2>
+    <h2>How many days do you train?</h2>
     <div class="choices grid4" data-field="days">
       <button data-v="0">0</button><button data-v="2">1 to 2</button>
       <button data-v="3">3</button><button data-v="4">4</button>
@@ -90,7 +90,7 @@
 
   <!-- 5 -->
   <section class="step" data-step="pullups">
-    <h2>Max strict pull-ups right now</h2>
+    <h2>How many pull-ups can you do?</h2>
     <div class="choices grid4" data-field="pullups">
       <button data-v="0">0</button><button data-v="3">1 to 5</button>
       <button data-v="8">6 to 10</button><button data-v="13">11 to 15</button>
@@ -100,7 +100,7 @@
 
   <!-- 6 -->
   <section class="step" data-step="budget">
-    <h2>Weekly food budget</h2>
+    <h2>Food money per week?</h2>
     <div class="choices grid4" data-field="budget">
       <button data-v="30">$30</button><button data-v="40">$40</button>
       <button data-v="50">$50</button><button data-v="60">$60</button>
@@ -122,11 +122,11 @@
 
   <!-- 8 -->
   <section class="step" data-step="kitchen">
-    <h2>What can you cook with?</h2>
+    <h2>What do you cook with?</h2>
     <div class="choices" data-field="kitchen">
-      <button data-v="full">Full kitchen</button>
-      <button data-v="micro">Microwave only (dorm)</button>
-      <button data-v="none">Nothing, no-cook only</button>
+      <button data-v="full">Kitchen</button>
+      <button data-v="micro">Microwave only</button>
+      <button data-v="none">Nothing</button>
     </div>
   </section>
 
@@ -149,11 +149,11 @@
 
   <!-- 10 -->
   <section class="step" data-step="email">
-    <h2>Where should the plan go?</h2>
+    <h2>Where do we send it?</h2>
     <label>Email <input type="email" id="email" autocomplete="email" placeholder="you@email.com"></label>
     <p class="err" id="emailErr"></p>
     <button class="cta" data-go="email">See my numbers</button>
-    <p class="fine">Only used to send your plan. No newsletter unless you ask.</p>
+    <p class="fine">Only for your plan. No spam.</p>
   </section>
 
   <!-- Result + offer -->
@@ -167,13 +167,13 @@
     <p class="lede" id="rLine"></p>
 
     <div class="offer">
-      <h2>Now the hard part: hitting that on <span class="accent" id="oBudget">$50</span> a week.</h2>
+      <h2>Now eat that on <span class="accent" id="oBudget">$50</span> a week.</h2>
       <ul>
-        <li><b>4-week meal plan</b> built for your budget, your store and your kitchen</li>
-        <li><b>The exact shopping list</b> with estimated prices, under your budget</li>
-        <li><b>The only supplements worth buying</b>, and brands that are third-party tested</li>
-        <li><b>The weekly check:</b> what to change if the scale doesn't move</li>
-        <li><b>The Gainlist app free for a year</b> when it launches</li>
+        <li>🍗 <b>4-week meal plan</b> for your budget and store</li>
+        <li>🧾 <b>Shopping list</b> with prices</li>
+        <li>💊 <b>Supplements</b> worth buying, tested brands only</li>
+        <li>⚖️ <b>Weekly check:</b> what to change</li>
+        <li>📱 <b>The Gainlist app free for a year</b> when it launches</li>
       </ul>
       <div class="price"><span class="big">$<span id="oPrice">19</span></span><span class="unit">one time, founding price</span></div>
       <button class="cta" id="buy">Get my plan</button>
