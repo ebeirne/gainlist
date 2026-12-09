@@ -12,7 +12,9 @@
   }
   // Which post sent them: ?p=<post id> on the bio link (optional).
   const clean = v => (v || "").replace(/[^a-z0-9]/gi, "").slice(0, 12);
+  // Kept for the browser session, so a visit to the Creators or Policies page does not lose it.
   let src = clean(new URLSearchParams(location.search).get("p"));
+  try { if (src) sessionStorage.setItem("gl_p", src); else src = clean(sessionStorage.getItem("gl_p")); } catch (e) {}
   hit("view"); if (src) hit("view-" + src);
 
   function show(n) {
@@ -35,7 +37,8 @@
       const b = e.target.closest("button"); if (!b) return;
       box.querySelectorAll("button").forEach(x => x.classList.remove("on"));
       b.classList.add("on"); A[box.dataset.field] = b.dataset.v;
-      setTimeout(next, 160);
+      const at = i; // a second tap on the same step must not skip the next one
+      setTimeout(() => { if (i === at) next(); }, 160);
     });
   });
   // Multi-choice (diet). "Eat everything" clears the rest.
@@ -52,10 +55,13 @@
     const g = btn.dataset.go;
     if (g === "next") return next();
     if (g === "body") {
-      const age = +ageEl.value, ft = +ftEl.value, inch = +inEl.value || 0, lb = +lbEl.value;
+      const age = +ageEl.value, ft = +ftEl.value, inch = +inEl.value || 0, lb = Math.round(+lbEl.value);
       const err = document.getElementById("bodyErr");
-      if (!age || age < 18) return (err.textContent = "This plan is for adults 18 and over.");
-      if (age > 80 || !ft || ft < 4 || ft > 7 || inch > 11 || !lb || lb < 80 || lb > 400) return (err.textContent = "Check your age, height and weight.");
+      const whole = n => Number.isInteger(n);
+      if (!ageEl.value.trim() || !ftEl.value.trim() || !lbEl.value.trim()) return (err.textContent = "Fill in your age, height and weight.");
+      if (!whole(age) || !whole(ft) || !whole(inch) || !(lb > 0)) return (err.textContent = "Use whole numbers: age in years, height in feet and inches, weight in pounds.");
+      if (age < 18) return (err.textContent = "This plan is for adults 18 and over.");
+      if (age > 80 || ft < 4 || ft > 7 || inch < 0 || inch > 11 || lb < 80 || lb > 400) return (err.textContent = "Check your numbers. Height is in feet and inches, weight is in pounds.");
       err.textContent = ""; Object.assign(A, { age, hin: ft * 12 + inch, lb }); return next();
     }
     if (g === "diet") {
@@ -65,7 +71,12 @@
     if (g === "email") {
       const v = emailEl.value.trim(), err = document.getElementById("emailErr");
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return (err.textContent = "Enter a real email so the plan reaches you.");
-      err.textContent = ""; A.email = v; result(); return next();
+      err.textContent = ""; A.email = v;
+      // Never show a result built on a missing answer: go back to the step that is empty.
+      if (!A.age || !A.hin || !A.lb) return show(steps.findIndex(x => x.contains(ageEl)));
+      const gap = steps.findIndex(x => { const b = x.querySelector(".choices:not(.multi)"); return b && !A[b.dataset.field]; });
+      if (gap > -1) return show(gap);
+      result(); return next();
     }
   }));
   const ageEl = document.getElementById("age"), ftEl = document.getElementById("ft"), inEl = document.getElementById("in"),
