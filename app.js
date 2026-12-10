@@ -129,6 +129,12 @@
     src = clean(code.value) || src;
     hit("checkout"); if (src) hit("checkout-" + src);
     if (!C.stripeLink) { buy.textContent = "Opening soon"; buy.disabled = true; return; }
+    // Hand the answers to the app (gainlist.app/app, same browser) so the buyer does not redo the quiz.
+    try {
+      const old = JSON.parse(localStorage.getItem("gainlist.v1") || "{}");
+      const a = { sex: A.sex, age: A.age, hin: A.hin, lb: A.lb, train: A.train, days: A.days, pullups: A.pullups, budget: A.budget, store: A.store, kitchen: A.kitchen, diet: A.diet };
+      localStorage.setItem("gainlist.v1", JSON.stringify(Object.assign(old, { a })));
+    } catch (e) {}
     const u = new URL(C.stripeLink);
     u.searchParams.set("client_reference_id", ref());
     u.searchParams.set("prefilled_email", A.email);
