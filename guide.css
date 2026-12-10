@@ -1,0 +1,6 @@
+.doc table{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:15px}
+.doc td,.doc th{padding:10px 0;border-bottom:1px solid var(--rule);color:#d6d6d2;text-align:left;vertical-align:top}
+.doc td:last-child,.doc th:last-child{text-align:right;white-space:nowrap;padding-left:12px}
+.doc th{color:var(--fg);font-weight:800}
+.doc tr.sum td{color:var(--fg);font-weight:900;border-bottom:0}
+.doc a.cta{color:#0b0b0b;text-decoration:none;text-align:center;box-sizing:border-box;margin:22px 0 8px}
