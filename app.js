@@ -76,6 +76,7 @@
       if (!A.age || !A.hin || !A.lb) return show(steps.findIndex(x => x.contains(ageEl)));
       const gap = steps.findIndex(x => { const b = x.querySelector(".choices:not(.multi)"); return b && !A[b.dataset.field]; });
       if (gap > -1) return show(gap);
+      try { sessionStorage.setItem("gl_a", JSON.stringify(A)); } catch (e) {}
       result(); return next();
     }
   }));
@@ -143,6 +144,12 @@
 
   document.getElementById("fBiz").textContent = C.businessName;
   const fm = document.getElementById("fMail"); fm.textContent = C.supportEmail; fm.href = "mailto:" + C.supportEmail;
+
+  // A refresh, or coming back from Stripe or another page, lands on the result again instead of an empty quiz.
+  try {
+    const saved = JSON.parse(sessionStorage.getItem("gl_a") || "null");
+    if (saved && saved.age && saved.hin && saved.lb && saved.store && saved.budget && saved.diet) { Object.assign(A, saved); started = true; result(); show(steps.length - 1); }
+  } catch (e) {}
 
   // Local-only demo for making slideshow screenshots: localhost/?demo jumps to a sample result.
   if (LOCAL && new URLSearchParams(location.search).has("demo")) {
