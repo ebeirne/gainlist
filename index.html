@@ -46,6 +46,14 @@
   </section>
 
   <!-- 1 -->
+  <section class="step" data-step="goal">
+    <h2>Your goal</h2>
+    <div class="choices" data-field="goal">
+      <button data-v="gain">Build muscle</button>
+      <button data-v="lose">Lose fat</button>
+    </div>
+  </section>
+
   <section class="step" data-step="sex">
     <h2>You are</h2>
     <div class="choices" data-field="sex">
@@ -158,13 +166,14 @@
 
   <!-- Result + offer -->
   <section class="step" data-step="result">
-    <p class="count">Your bulk, free</p>
+    <p class="count" id="rHead">Your bulk, free</p>
     <div class="nums card">
       <div><span class="big" id="rCal">0</span><span class="unit">calories a day</span></div>
       <div><span class="big" id="rPro">0</span><span class="unit">grams of protein a day</span></div>
-      <div><span class="big" id="rGain">0</span><span class="unit">lb a month, the lean pace</span></div>
+      <div><span class="big" id="rGain">0</span><span class="unit" id="rPace">lb a month, the lean pace</span></div>
     </div>
     <p class="lede" id="rLine"></p>
+    <p class="fine" id="rNote" hidden>General information, not medical advice. Talk to a doctor first if you have a health condition, are pregnant, or have a history of disordered eating.</p>
 
     <div class="offer">
       <h2>Now eat that on <span class="accent" id="oBudget">$50</span> a week.</h2>
