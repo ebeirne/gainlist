@@ -128,7 +128,6 @@
     document.getElementById("rPace").textContent = lose() ? "lb a month, fat loss pace" : "lb a month, the lean pace";
     document.getElementById("rNote").hidden = !lose();
     document.getElementById("oPrice").textContent = C.price;
-    document.getElementById("oHours").textContent = C.deliveryHours;
     hit("result"); if (src) hit("result-" + src);
   }
 

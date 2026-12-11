@@ -58,7 +58,7 @@ input::placeholder{color:#444}
 .price{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
 .foot{border-top:1px solid var(--rule);padding-top:14px;font-size:12px;color:var(--dim);line-height:1.5}
 .foot p+p{margin-top:8px}
-.foot a{color:var(--dim)}
+.foot a{color:var(--dim);display:inline-block;padding:9px 0}
 .doc h2{margin-top:28px;font-size:24px}
 .doc p,.doc li{color:#d6d6d2;line-height:1.55;margin-bottom:12px;font-size:16px}
 .doc ul{padding-left:18px}
