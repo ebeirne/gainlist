@@ -11,6 +11,7 @@ window.GAINLIST = {
   stripeLink: "https://buy.stripe.com/5kQaEZ4HQ7KhgBp9MV4Rq0j", // $9/month, created Dec 9 2026, capped at 300 subscribers, redirects to gainlist.app/thanks.html
   // Old one-time link (not used by the site any more): https://buy.stripe.com/5kQ5kFeiq4y53ODaQZ4Rq0i
 
+  loseLive: true, // fat-loss goal in the quiz and the app. Turned on Dec 11 2026 after the engine checks passed. false hides it.
   deliveryHours: 24,
   foundingSpots: 300, // honest cap: the Stripe link stops at 300 subscribers
 
