@@ -70,12 +70,7 @@
     }
     if (g === "diet") {
       const on = [...steps[i].querySelectorAll("button.on")].map(b => b.dataset.v);
-      A.diet = on.length ? on : ["none"]; return next();
-    }
-    if (g === "email") {
-      const v = emailEl.value.trim(), err = document.getElementById("emailErr");
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return (err.textContent = "Enter a real email so the plan reaches you.");
-      err.textContent = ""; A.email = v;
+      A.diet = on.length ? on : ["none"];
       // Never show a result built on a missing answer: go back to the step that is empty.
       if (!A.age || !A.hin || !A.lb) return show(steps.findIndex(x => x.contains(ageEl)));
       const gap = steps.findIndex(x => { const b = x.querySelector(".choices:not(.multi)"); return b && !A[b.dataset.field]; });
@@ -85,7 +80,7 @@
     }
   }));
   const ageEl = document.getElementById("age"), ftEl = document.getElementById("ft"), inEl = document.getElementById("in"),
-        lbEl = document.getElementById("lb"), emailEl = document.getElementById("email");
+        lbEl = document.getElementById("lb");
 
   const lose = () => LOSE && A.goal === "lose";
   // Targets: Mifflin-St Jeor BMR, activity by training days, lean-bulk surplus, protein about 0.8 g per lb.
@@ -128,7 +123,40 @@
     document.getElementById("rPace").textContent = lose() ? "lb a month, fat loss pace" : "lb a month, the lean pace";
     document.getElementById("rNote").hidden = !lose();
     document.getElementById("oPrice").textContent = C.price;
+    preview(budget);
     hit("result"); if (src) hit("result-" + src);
+  }
+
+  // Their own week 1, from the same engine the app uses (preview.js). First lines shown, the rest is in the plan.
+  const money = x => "$" + x.toFixed(2);
+  function preview(budget) {
+    const box = document.getElementById("pv"), day = document.getElementById("pvDay"), note = document.getElementById("pvNote");
+    let p = null;
+    try { p = window.GainlistPreview && window.GainlistPreview(Object.assign({}, A, lose() ? { goal: "lose" } : {})); } catch (e) {}
+    box.hidden = day.hidden = note.hidden = !p;
+    if (!p) return;
+    const SHOW = 5, rows = document.getElementById("pvRows");
+    rows.textContent = "";
+    const row = (label, right, cls) => {
+      const d = document.createElement("div"); d.className = "li" + (cls ? " " + cls : "");
+      const s = document.createElement("span"); s.textContent = label;
+      const b = document.createElement("b"); b.textContent = right;
+      d.append(s, b); rows.append(d);
+    };
+    p.list.slice(0, SHOW).forEach(l => row((l.n > 1 ? l.n + " x " : "") + l.label, money(l.n * l.price)));
+    const more = p.list.length - SHOW;
+    if (more > 0) row("+ " + more + " more items", "in your plan", "lock");
+    document.getElementById("pvHead").textContent = "Your week 1 list, priced at " + p.store;
+    document.getElementById("pvTotal").textContent = money(p.week1);
+    const b = p.meals[0];
+    day.textContent = "Day 1 breakfast: " + b.items.join(", ") + ". Lunch, snack and dinner for all 28 days are in the plan.";
+    const avg = "The 4 weeks average " + money(p.avg) + " a week.";
+    note.textContent =
+      (p.over ? "This runs over your " + budget + " a week. It is the cheapest list we have that hits your numbers. " + avg
+        : p.week1 > p.budget + 0.005 ? "Week 1 costs more because it stocks the staples. " + avg
+        : avg) + " " + (p.priced
+        ? "Prices: " + p.priced + ", before tax. Your store can differ." + (p.est ? " " + p.est + " of " + p.list.length + " items use Walmart's price because we could not read " + p.store + "'s." : "")
+        : p.note.replace(" Tap any price to correct it.", ""));
   }
 
   // Answers ride along to Stripe in client_reference_id (letters, digits, _ and - only, 200 max).
@@ -158,7 +186,7 @@
     } catch (e) {}
     const u = new URL(C.stripeLink);
     u.searchParams.set("client_reference_id", ref());
-    u.searchParams.set("prefilled_email", A.email);
+    if (A.email) u.searchParams.set("prefilled_email", A.email);
     location.href = u.toString();
   });
 

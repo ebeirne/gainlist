@@ -3,6 +3,7 @@
 !/.gitignore
 !/index.html
 !/app.js
+!/preview.js
 !/config.js
 !/styles.css
 !/policies.html
