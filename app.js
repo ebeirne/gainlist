@@ -148,6 +148,9 @@
     if (more > 0) row("+ " + more + " more items", "in your plan", "lock");
     document.getElementById("pvHead").textContent = "Your week 1 list, priced at " + p.store;
     document.getElementById("pvTotal").textContent = money(p.week1);
+    const avgRow = document.getElementById("pvAvgRow");
+    avgRow.hidden = p.over || !(p.week1 > p.budget + 0.005);
+    document.getElementById("pvAvg").textContent = money(p.avg) + " a week";
     const b = p.meals[0];
     day.textContent = "Day 1 breakfast: " + b.items.join(", ") + ". Lunch, snack and dinner for all 28 days are in the plan.";
     const avg = "The 4 weeks average " + money(p.avg) + " a week.";

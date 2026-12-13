@@ -83,6 +83,9 @@ input::placeholder{color:#444}
 .li b{font-weight:900}
 .ltotal{display:flex;justify-content:space-between;align-items:baseline;padding:12px 14px;color:var(--dim);font-size:13px}
 .ltotal b{color:var(--accent);font-size:26px;font-weight:900;letter-spacing:-.03em}
+.ltotal.lavg{border-top:1px solid var(--rule);padding-top:10px}
+.ltotal.lavg b{font-size:18px}
+.ltotal[hidden]{display:none}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:22px}
 .tiles .card{padding:12px 14px}
 .tiles b{display:block;font-size:24px;font-weight:900;letter-spacing:-.03em}
