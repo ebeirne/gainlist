@@ -111,3 +111,7 @@ input::placeholder{color:#444}
 #pv .li.lock b{font-weight:700;font-size:13px;color:var(--dim)}
 .pvn{margin:10px 0 0}
 #pvNote{margin-bottom:22px}
+
+.demo{margin-top:34px}
+.demo .dhead{font-weight:800;font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:var(--dim);text-align:center;margin:0 0 12px}
+.demo video{display:block;width:100%;max-width:300px;aspect-ratio:9/16;margin:0 auto;border:1px solid var(--rule);border-radius:22px;background:#000}

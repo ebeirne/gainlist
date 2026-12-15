@@ -11,7 +11,7 @@
   const LOCAL = /^(localhost|127.0.0.1)$/.test(location.hostname);
   function hit(key) {
     if (LOCAL) return;
-    try { fetch(`https://abacus.jasoncameron.dev/hit/${C.counterNamespace}/${key}`, { mode: "cors", keepalive: true }); } catch (e) {}
+    try { fetch(`https://abacus.jasoncameron.dev/hit/${C.counterNamespace}/${key}`, { mode: "cors", keepalive: true }).catch(() => {}); } catch (e) {}
   }
   // Which post sent them: ?p=<post id> on the bio link (optional).
   const clean = v => (v || "").replace(/[^a-z0-9]/gi, "").slice(0, 12);
@@ -158,7 +158,7 @@
       (p.over ? "This runs over your " + budget + " a week. It is the cheapest list we have that hits your numbers. " + avg
         : p.week1 > p.budget + 0.005 ? "Week 1 costs more because it stocks the staples. " + avg
         : avg) + " " + (p.priced
-        ? "Prices: " + p.priced + ", before tax. Your store can differ." + (p.est ? " " + p.est + " of " + p.list.length + " items use Walmart's price because we could not read " + p.store + "'s." : "")
+        ? "Prices: " + p.priced.replace(/\. collected/, ". Collected") + ", before tax. Your store can differ." + (p.est ? " " + p.est + " of " + p.list.length + " items use Walmart's price because we could not read " + p.store + "'s." : "")
         : p.note.replace(" Tap any price to correct it.", ""));
   }
 
